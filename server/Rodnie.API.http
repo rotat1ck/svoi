@@ -1,6 +1,6 @@
-@Rodnie.API_HostAddress = http://localhost:5118
+@Svoi.API_HostAddress = http://localhost:5118
 
-POST {{Rodnie.API_HostAddress}}/api/v1/core/auth/register
+POST {{Svoi.API_HostAddress}}/api/v1/core/auth/register
 Accept: application/json
 Content-Type: application/json
 {
@@ -10,7 +10,7 @@ Content-Type: application/json
 }
 ###
 
-POST {{Rodnie.API_HostAddress}}/api/v1/core/auth/login
+POST {{Svoi.API_HostAddress}}/api/v1/core/auth/login
 Accept: application/json
 Content-Type: application/json
 {

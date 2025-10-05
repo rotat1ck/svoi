@@ -1,15 +1,15 @@
 ﻿using AutoMapper;
 using Crypto = BCrypt.Net.BCrypt;
 
-using Rodnie.API.Models;
-using Rodnie.API.DTO.Requests;
-using Rodnie.API.DTO.Responses;
-using Rodnie.API.Repositories;
-using Rodnie.API.DTO.Requests.Auth;
-using Rodnie.API.Exceptions;
-using Rodnie.API.Services.JWT;
+using Svoi.API.Models;
+using Svoi.API.DTO.Requests;
+using Svoi.API.DTO.Responses;
+using Svoi.API.Repositories;
+using Svoi.API.DTO.Requests.Auth;
+using Svoi.API.Exceptions;
+using Svoi.API.Services.JWT;
 
-namespace Rodnie.API.Services {
+namespace Svoi.API.Services {
     public class UserService : IUserService {
         private readonly IUserRepository repository;
         private readonly IJWTService jwt;
@@ -39,7 +39,7 @@ namespace Rodnie.API.Services {
         public async Task<UserResponse> UsernameLoginAsync(UsernameLoginRequest request) {
             var user = await repository.GetByUsernameAsync(request.Username); // опционально, для безопастности можно удалить
             if (user == null) {
-                throw new RodnieNotFoundException("User not found");
+                throw new NotFoundException("User not found");
             }
 
             if (!Crypto.Verify(request.Password, user.password)) {

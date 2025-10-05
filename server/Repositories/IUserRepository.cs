@@ -1,8 +1,9 @@
-﻿using Rodnie.API.Models;
+﻿using Svoi.API.Models;
 
-namespace Rodnie.API.Repositories {
+namespace Svoi.API.Repositories {
     public interface IUserRepository {
         // Check methods
+        Task<User?> GetByIdAsync(string id);
         Task<User?> GetByUsernameAsync(string username);
 
         // Data methods

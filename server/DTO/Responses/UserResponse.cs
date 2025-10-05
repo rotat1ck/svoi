@@ -1,4 +1,4 @@
-﻿namespace Rodnie.API.DTO.Responses {
+﻿namespace Svoi.API.DTO.Responses {
     public class UserResponse {
         public string token { get; set; }
         public Guid id { get; set; }

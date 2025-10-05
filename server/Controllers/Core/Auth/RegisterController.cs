@@ -1,11 +1,11 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using Rodnie.API.DTO.Requests;
-using Rodnie.API.DTO.Responses;
-using Rodnie.API.Services;
+using Svoi.API.DTO.Requests;
+using Svoi.API.DTO.Responses;
+using Svoi.API.Services;
 
-namespace Rodnie.API.Controllers.Core.Auth {
+namespace Svoi.API.Controllers.Core.Auth {
     [ApiController]
-    [Route("api/v1/core/auth/[controller]")]
+    [Route("api/v1/auth/[controller]")]
     public class RegisterController : Controller {
         private readonly IUserService _service;
 

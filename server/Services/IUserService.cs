@@ -1,8 +1,8 @@
-﻿using Rodnie.API.DTO.Requests;
-using Rodnie.API.DTO.Requests.Auth;
-using Rodnie.API.DTO.Responses;
+﻿using Svoi.API.DTO.Requests;
+using Svoi.API.DTO.Requests.Auth;
+using Svoi.API.DTO.Responses;
 
-namespace Rodnie.API.Services {
+namespace Svoi.API.Services {
     public interface IUserService {
         Task<UserResponse> CreateAsync(CreateUserRequest request);
         Task<UserResponse> UsernameLoginAsync(UsernameLoginRequest request);

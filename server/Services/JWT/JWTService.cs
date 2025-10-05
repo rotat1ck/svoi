@@ -2,9 +2,9 @@
 using System.Security.Claims;
 using System.Text;
 using Microsoft.IdentityModel.Tokens;
-using Rodnie.API.Models;
+using Svoi.API.Models;
 
-namespace Rodnie.API.Services.JWT {
+namespace Svoi.API.Services.JWT {
     public class JWTService : IJWTService {
         private readonly IConfiguration config;
 

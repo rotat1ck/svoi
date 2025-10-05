@@ -1,8 +1,8 @@
 ﻿using System.ComponentModel.DataAnnotations.Schema;
 using System.ComponentModel.DataAnnotations;
-using Rodnie.API.Enums;
+using Svoi.API.Enums;
 
-namespace Rodnie.API.Models {
+namespace Svoi.API.Models {
     public class User {
         [Key]
         [Column(TypeName = "uniqueidentifier")]

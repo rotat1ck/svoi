@@ -1,19 +1,6 @@
-using System.Text;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.AspNetCore.Authentication.JwtBearer;
-using Microsoft.IdentityModel.Tokens;
-using DotNetEnv;
+using Svoi.API.Config;
 
-using Rodnie.API.Data;
-using Rodnie.API.Repositories;
-using Rodnie.API.Profiles;
-using Rodnie.API.Services;
-using Rodnie.API.Services.JWT;
-using Rodnie.API.Enums;
-using Rodnie.API.Middlewares;
-using Rodnie.API.Config;
-
-namespace Rodnie.API {
+namespace Svoi.API {
     public class Program {
         public static void Main(string[] args) {
             var builder = WebApplication.CreateBuilder(args);

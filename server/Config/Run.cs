@@ -1,4 +1,4 @@
-﻿namespace Rodnie.API.Config {
+﻿namespace Svoi.API.Config {
     public static partial class Config {
         public static WebApplication AppRun(this WebApplication app) {
             app.UseAuthentication();
