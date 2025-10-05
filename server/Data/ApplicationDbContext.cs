@@ -1,7 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using Rodnie.API.Models;
+using Svoi.API.Models;
 
-namespace Rodnie.API.Data {
+namespace Svoi.API.Data {
     public class ApplicationDbContext : DbContext{
         public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
             : base(options) {
@@ -34,7 +34,7 @@ namespace Rodnie.API.Data {
                 .ToTable("Relations")
                 .HasOne<User>()
                 .WithMany()
-                .HasForeignKey(r => r.relation_user_id)
+                .HasForeignKey(r => r.user_id)
                 .OnDelete(DeleteBehavior.ClientCascade)
             ;
 
@@ -42,7 +42,7 @@ namespace Rodnie.API.Data {
                 .ToTable("Relations")
                 .HasOne<Group>()
                 .WithMany()
-                .HasForeignKey(r => r.relation_group_id)
+                .HasForeignKey(r => r.group_id)
                 .OnDelete(DeleteBehavior.Cascade)
             ;
         }

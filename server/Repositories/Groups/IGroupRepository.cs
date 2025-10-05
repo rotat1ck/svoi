@@ -1,6 +1,6 @@
-﻿using Rodnie.API.Models;
+﻿using Svoi.API.Models;
 
-namespace Rodnie.API.Repositories.Groups {
+namespace Svoi.API.Repositories.Groups {
     public interface IGroupRepository {
         /* 
          * Groups
@@ -22,6 +22,8 @@ namespace Rodnie.API.Repositories.Groups {
 
         // ~ 
         Task<List<Relation>> GetRelationsAsync(string id);
+        Task<List<Relation>> GetAcceptedRelationsAsync(string id);
+        Task<User?> ValidateUserId(string id);
 
         // CRUD 
         Task<Relation> CreateRelationAsync(Relation relation);

@@ -1,6 +1,6 @@
 ﻿using System.Text.Json;
 
-namespace Rodnie.API.Middlewares {
+namespace Svoi.API.Middlewares {
     public static class ExceptionHandler {
         public static async Task HandleExceptionAsync(HttpContext context, int statusCode, string message) {
             context.Response.ContentType = "application/json";

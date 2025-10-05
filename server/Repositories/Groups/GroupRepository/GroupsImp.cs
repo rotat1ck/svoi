@@ -1,8 +1,9 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using Rodnie.API.Data;
-using Rodnie.API.Models;
+using Svoi.API.Data;
+using Svoi.API.Enums;
+using Svoi.API.Models;
 
-namespace Rodnie.API.Repositories.Groups.GroupRepository {
+namespace Svoi.API.Repositories.Groups.GroupRepository {
     public partial class GroupRepository : IGroupRepository {
         public readonly ApplicationDbContext context;
 
@@ -16,7 +17,7 @@ namespace Rodnie.API.Repositories.Groups.GroupRepository {
             var userGroups = await GetUserGroupsAsync(id);
 
             var joinedRelations = await context.Relations
-                .Where(r => r.user_id == userId)
+                .Where(r => r.user_id == userId && r.status == (int)InviteStatusesEnum.Accepted)
                 .Select(r => r.group_id)
                 .ToListAsync();
 

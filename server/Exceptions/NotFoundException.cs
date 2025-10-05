@@ -1,4 +1,4 @@
-﻿namespace Rodnie.API.Exceptions {
+﻿namespace Svoi.API.Exceptions {
     public class NotFoundException : Exception {
         public NotFoundException(string message) : base(message) { }
     }

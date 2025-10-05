@@ -1,13 +1,29 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using Rodnie.API.Models;
+using Svoi.API.Enums;
+using Svoi.API.Models;
 
-namespace Rodnie.API.Repositories.Groups.GroupRepository {
+namespace Svoi.API.Repositories.Groups.GroupRepository {
     public partial class GroupRepository : IGroupRepository {
         public async Task<List<Relation>> GetRelationsAsync(string id) {
             Guid userId = Guid.Parse(id);
 
-            var relations = await context.Relations.Where(r => r.user_id == userId).ToListAsync();
-            return relations;
+            return await context.Relations
+                .Where(r => r.user_id == userId)
+                .ToListAsync();
+        }
+
+        public async Task<List<Relation>> GetAcceptedRelationsAsync(string id) {
+            Guid userId = Guid.Parse(id);
+
+            return await context.Relations
+               .Where(r => r.user_id == userId && r.status == (int)InviteStatusesEnum.Accepted)
+               .ToListAsync();
+        }
+
+        public async Task<User?> ValidateUserId(string id) {
+            Guid userId = Guid.Parse(id);
+
+            return await context.Users.FirstOrDefaultAsync(u => u.id == userId);
         }
 
         public async Task<Relation> CreateRelationAsync(Relation relation) {

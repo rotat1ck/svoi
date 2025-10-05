@@ -1,8 +1,8 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using Rodnie.API.Data;
-using Rodnie.API.Models;
+using Svoi.API.Data;
+using Svoi.API.Models;
 
-namespace Rodnie.API.Repositories {
+namespace Svoi.API.Repositories {
     public class UserRepository : IUserRepository {
         private readonly ApplicationDbContext context;
 

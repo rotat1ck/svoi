@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace Rodnie.API.Models {
+namespace Svoi.API.Models {
     public class Pin {
         [Key]
         [Column(TypeName = "uniqueidentifier")]

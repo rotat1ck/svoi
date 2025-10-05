@@ -1,6 +1,6 @@
-﻿using Rodnie.API.Exceptions;
+﻿using Svoi.API.Exceptions;
 
-namespace Rodnie.API.Middlewares.Exceptions {
+namespace Svoi.API.Middlewares.Exceptions {
     public class GroupMiddleware {
         private readonly RequestDelegate next;
 
@@ -12,6 +12,8 @@ namespace Rodnie.API.Middlewares.Exceptions {
             try {
                 await next(context);
             } catch (LimitExceededException ex) {
+                await ExceptionHandler.HandleExceptionAsync(context, 400, ex.Message);
+            } catch (ObjectExistException ex) {
                 await ExceptionHandler.HandleExceptionAsync(context, 400, ex.Message);
             }
         }

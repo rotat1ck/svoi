@@ -1,8 +1,8 @@
 ﻿using DotNetEnv;
 using Microsoft.EntityFrameworkCore;
-using Rodnie.API.Data;
+using Svoi.API.Data;
 
-namespace Rodnie.API.Config {
+namespace Svoi.API.Config {
     public static partial class Config {
         public static WebApplicationBuilder AppConfigureSQLServer(this WebApplicationBuilder builder) {
             Env.Load();

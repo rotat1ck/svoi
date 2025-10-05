@@ -1,10 +1,10 @@
 ﻿using AutoMapper;
 
-using Rodnie.API.Models;
-using Rodnie.API.DTO.Requests;
-using Rodnie.API.DTO.Responses;
+using Svoi.API.Models;
+using Svoi.API.DTO.Requests;
+using Svoi.API.DTO.Responses;
 
-namespace Rodnie.API.Profiles {
+namespace Svoi.API.Profiles {
     public class UserProfile : Profile {
         public UserProfile() {
             CreateMap<CreateUserRequest, User>();

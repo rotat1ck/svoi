@@ -2,9 +2,9 @@
 using DotNetEnv;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
-using Rodnie.API.Enums;
+using Svoi.API.Enums;
 
-namespace Rodnie.API.Config {
+namespace Svoi.API.Config {
     public static partial class Config {
         public static WebApplicationBuilder AppConfigureJWT(this WebApplicationBuilder builder) {
             Env.Load();

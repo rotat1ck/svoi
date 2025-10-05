@@ -1,11 +1,11 @@
 ﻿using AutoMapper;
-using Rodnie.API.Repositories.Groups;
-using Rodnie.API.DTO.Requests.Groups;
-using Rodnie.API.DTO.Responses.Groups;
-using Rodnie.API.Models;
-using Rodnie.API.Exceptions;
+using Svoi.API.Repositories.Groups;
+using Svoi.API.DTO.Requests.Groups;
+using Svoi.API.DTO.Responses.Groups;
+using Svoi.API.Models;
+using Svoi.API.Exceptions;
 
-namespace Rodnie.API.Services.Groups.GroupService {
+namespace Svoi.API.Services.Groups.GroupService {
     public partial class GroupService : IGroupService {
         private readonly IGroupRepository repository;
         private readonly IMapper mapper;
@@ -15,7 +15,7 @@ namespace Rodnie.API.Services.Groups.GroupService {
             this.mapper = mapper;
         }
 
-        public async Task<GroupResponse> CreateAsync(CreateGroupRequest request, string creatorId) {
+        public async Task<GroupResponse> CreateGroupAsync(CreateGroupRequest request, string creatorId) {
             var group = mapper.Map<Group>(request);
             group.owner_user_id = Guid.Parse(creatorId);
 

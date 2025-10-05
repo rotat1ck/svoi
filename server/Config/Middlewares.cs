@@ -1,6 +1,6 @@
-﻿using Rodnie.API.Middlewares.Exceptions;
+﻿using Svoi.API.Middlewares.Exceptions;
 
-namespace Rodnie.API.Config {
+namespace Svoi.API.Config {
     public static partial class Config {
         public static WebApplication AppConfigureMiddlewares(this WebApplication app) {
             app.UseMiddleware<ExceptionMiddleware>();

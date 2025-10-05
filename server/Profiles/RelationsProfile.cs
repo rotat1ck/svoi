@@ -1,9 +1,9 @@
 ﻿using AutoMapper;
-using Rodnie.API.DTO.Requests.Groups;
-using Rodnie.API.DTO.Responses.Groups;
-using Rodnie.API.Models;
+using Svoi.API.DTO.Requests.Groups;
+using Svoi.API.DTO.Responses.Groups;
+using Svoi.API.Models;
 
-namespace Rodnie.API.Profiles {
+namespace Svoi.API.Profiles {
     public class RelationsProfile : Profile {
         public RelationsProfile() {
             CreateMap<CreateRelationRequest, Relation>();

@@ -1,4 +1,4 @@
-﻿namespace Rodnie.API.DTO.Responses.Groups {
+﻿namespace Svoi.API.DTO.Responses.Groups {
     public class GroupResponse {
         public Guid id { get; set; }
         public string name { get; set; }

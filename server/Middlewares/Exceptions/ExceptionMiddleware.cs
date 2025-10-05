@@ -1,6 +1,6 @@
-﻿using Rodnie.API.Exceptions;
+﻿using Svoi.API.Exceptions;
 
-namespace Rodnie.API.Middlewares.Exceptions {
+namespace Svoi.API.Middlewares.Exceptions {
     public class ExceptionMiddleware {
         private readonly RequestDelegate next;
 
@@ -19,7 +19,7 @@ namespace Rodnie.API.Middlewares.Exceptions {
                 await ExceptionHandler.HandleExceptionAsync(context, 401, ex.Message);
             }
             catch (Exception ex) {
-                await ExceptionHandler.HandleExceptionAsync(context, 500, "Internal server error");
+                await ExceptionHandler.HandleExceptionAsync(context, 500, ex.Message);
             }
         }
     }

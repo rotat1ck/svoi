@@ -1,12 +1,12 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using Rodnie.API.Enums;
+using Svoi.API.Enums;
 
-namespace Rodnie.API.Models {
+namespace Svoi.API.Models {
     public class Relation {
         [Key]
         [Column(TypeName = "uniqueidentifier")]
-        public Guid id { get; set; }
+        public Guid id { get; set; } = Guid.NewGuid();
 
 
         [Column(TypeName = "uniqueidentifier")]

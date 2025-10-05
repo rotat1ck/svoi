@@ -1,10 +1,10 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using Rodnie.API.DTO.Requests.Auth;
-using Rodnie.API.DTO.Responses;
-using Rodnie.API.Exceptions;
-using Rodnie.API.Services;
+using Svoi.API.DTO.Requests.Auth;
+using Svoi.API.DTO.Responses;
+using Svoi.API.Exceptions;
+using Svoi.API.Services;
 
-namespace Rodnie.API.Controllers.Core.Auth {
+namespace Svoi.API.Controllers.Core.Auth {
     [ApiController]
     [Route("api/v1/auth/[controller]")]
     public class LoginController : Controller {
