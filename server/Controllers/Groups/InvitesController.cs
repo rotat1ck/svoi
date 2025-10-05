@@ -33,5 +33,25 @@ namespace Svoi.API.Controllers.Groups {
 
             return Ok(relation);
         }
+
+        [HttpPut]
+        public async Task<ActionResult<RelationResponse>> UpdateInvite(UpdateRelationRequest request) {
+            if (!ModelState.IsValid) return BadRequest(ModelState);
+
+            string userId = User.FindFirst(ClaimTypes.NameIdentifier)!.Value;
+            var relation = await service.UpdateRelationAsync(request, userId);
+
+            return Ok(relation);
+        }
+
+        [HttpDelete]
+        public async Task<ActionResult> RemoveInvite(RemoveRelationRequest request) {
+            if (!ModelState.IsValid) return BadRequest(ModelState);
+
+            string userId = User.FindFirst(ClaimTypes.NameIdentifier)!.Value;
+            await service.RemoveRelationAsync(request, userId);
+
+            return Ok();
+        }
     }
 }

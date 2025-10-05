@@ -20,10 +20,14 @@ namespace Svoi.API.Repositories.Groups.GroupRepository {
                .ToListAsync();
         }
 
-        public async Task<User?> ValidateUserId(string id) {
+        public async Task<User?> ValidateUserIdAsync(string id) {
             Guid userId = Guid.Parse(id);
-
             return await context.Users.FirstOrDefaultAsync(u => u.id == userId);
+        }
+
+        public async Task<Relation?> GetRelationByIdAsync(string id) {
+            Guid relationId = Guid.Parse(id);
+            return await context.Relations.FirstOrDefaultAsync(r => r.id == relationId);
         }
 
         public async Task<Relation> CreateRelationAsync(Relation relation) {
@@ -31,5 +35,17 @@ namespace Svoi.API.Repositories.Groups.GroupRepository {
             await context.SaveChangesAsync();
             return relation;
         }
+
+        public async Task<Relation> UpdateRelationAsync(Relation relation) {
+            relation.updated_at = DateTime.UtcNow;
+            context.Relations.Update(relation);
+            await context.SaveChangesAsync();
+            return relation;
+        }
+
+        public async Task RemoveRelationAsync(Relation relation) {
+            context.Relations.Remove(relation);
+            await context.SaveChangesAsync();
+        }   
     }
 }

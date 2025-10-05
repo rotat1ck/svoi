@@ -11,7 +11,7 @@ namespace Svoi.API.Services.Groups {
         Task<List<GroupResponse>> GetGroupsAsync(string userId);
 
         // CRUD
-        Task<GroupResponse> CreateGroupAsync(CreateGroupRequest request, string creatorId);
+        Task<GroupResponse> CreateGroupAsync(CreateGroupRequest request, string requesterId);
         //Task<GroupResponse> UpdateAsync(UpdateGroupRequest request);
 
         /*
@@ -22,6 +22,8 @@ namespace Svoi.API.Services.Groups {
         Task<List<RelationResponse>> GetRelationsAsync(string userId);
 
         // CRUD 
-        Task<RelationResponse> CreateRelationAsync(CreateRelationRequest request, string creatorId);
+        Task<RelationResponse> CreateRelationAsync(CreateRelationRequest request, string requesterId);
+        Task<RelationResponse> UpdateRelationAsync(UpdateRelationRequest request, string requesterId);
+        Task RemoveRelationAsync(RemoveRelationRequest request, string requesterId);
     }
 }

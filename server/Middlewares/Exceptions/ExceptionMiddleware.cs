@@ -11,14 +11,13 @@ namespace Svoi.API.Middlewares.Exceptions {
         public async Task InvokeAsync(HttpContext context) {
             try {
                 await next(context);
-            }
-            catch (NotFoundException ex) {
+            } catch (NotFoundException ex) {
                 await ExceptionHandler.HandleExceptionAsync(context, 404, ex.Message);
-            }
-            catch (UnauthorizedAccessException ex) {
+            } catch (FormatException ex) {
+                await ExceptionHandler.HandleExceptionAsync(context, 400, ex.Message);
+            } catch (UnauthorizedAccessException ex) {
                 await ExceptionHandler.HandleExceptionAsync(context, 401, ex.Message);
-            }
-            catch (Exception ex) {
+            } catch (Exception ex) {
                 await ExceptionHandler.HandleExceptionAsync(context, 500, ex.Message);
             }
         }

@@ -7,6 +7,8 @@ namespace Svoi.API.Profiles {
     public class RelationsProfile : Profile {
         public RelationsProfile() {
             CreateMap<CreateRelationRequest, Relation>();
+            CreateMap<UpdateRelationRequest, Relation>();
+            CreateMap<CreateRelationRequest, UpdateRelationRequest>();
             CreateMap<Relation, RelationResponse>();
         }
     }

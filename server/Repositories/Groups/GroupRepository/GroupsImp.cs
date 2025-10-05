@@ -33,20 +33,25 @@ namespace Svoi.API.Repositories.Groups.GroupRepository {
             return await context.Groups.Where(g => g.owner_user_id == userId).ToListAsync();
         }
 
-        public async Task<Group> CreateAsync(Group group) {
+        public async Task<Group?> GetGroupByIdAsync(string id) {
+            Guid groupId = Guid.Parse(id);
+            return await context.Groups.FirstOrDefaultAsync(g => g.id == groupId);
+        }
+
+        public async Task<Group> CreateGroupAsync(Group group) {
             context.Groups.Add(group);
             await context.SaveChangesAsync();
             return group;
         }
 
-        public async Task<Group> UpdateAsync(Group group) {
+        public async Task<Group> UpdateGroupAsync(Group group) {
             group.updated_at = DateTime.UtcNow;
             context.Groups.Update(group);
             await context.SaveChangesAsync();
             return group;
         }
 
-        public async void RemoveAsync(Group group) {
+        public async Task RemoveGroupAsync(Group group) {
             context.Groups.Remove(group);
             await context.SaveChangesAsync();
         }

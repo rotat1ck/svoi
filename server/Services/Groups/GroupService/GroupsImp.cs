@@ -15,15 +15,15 @@ namespace Svoi.API.Services.Groups.GroupService {
             this.mapper = mapper;
         }
 
-        public async Task<GroupResponse> CreateGroupAsync(CreateGroupRequest request, string creatorId) {
+        public async Task<GroupResponse> CreateGroupAsync(CreateGroupRequest request, string requesterId) {
             var group = mapper.Map<Group>(request);
-            group.owner_user_id = Guid.Parse(creatorId);
+            group.owner_user_id = Guid.Parse(requesterId);
 
-            var userGroups = await repository.GetGroupsAsync(creatorId);
+            var userGroups = await repository.GetGroupsAsync(requesterId);
             if (userGroups.Count >= 3) {
                 throw new LimitExceededException("Достигнут лимит групп");
             }
-            group = await repository.CreateAsync(group);
+            group = await repository.CreateGroupAsync(group);
             return mapper.Map<GroupResponse>(group);
         }
 
