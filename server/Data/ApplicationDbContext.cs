@@ -45,6 +45,14 @@ namespace Svoi.API.Data {
                 .HasForeignKey(r => r.group_id)
                 .OnDelete(DeleteBehavior.Cascade)
             ;
+
+            modelBuilder.Entity<Pin>()
+                .ToTable("Pins")
+                .HasOne<User>()
+                .WithMany()
+                .HasForeignKey(p => p.owner_user_id)
+                .OnDelete(DeleteBehavior.Cascade)
+            ;
         }
     }
 }

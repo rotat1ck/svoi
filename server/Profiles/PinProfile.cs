@@ -7,7 +7,8 @@ namespace Svoi.API.Profiles {
     public class PinProfile : Profile{
         public PinProfile() {
             CreateMap<CreatePinRequest, Pin>();
-            CreateMap<UpdatePinRequest, Pin>();
+            CreateMap<UpdatePinRequest, Pin>()
+                .ForAllMembers(opt => opt.Condition((src, dest, srcMember) => srcMember != null));
             CreateMap<Pin, PinResponse>();
         }
     }
