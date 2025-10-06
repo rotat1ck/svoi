@@ -41,7 +41,7 @@ namespace Svoi.API.Services.Pins {
             pin = await repository.UpdatePinAsync(pin);
             return mapper.Map<PinResponse>(pin);
         }
-        public async Task DeletePinAsync(RemovePinRequest request, string requesterId) {
+        public async Task RemovePinAsync(RemovePinRequest request, string requesterId) {
             var pin = await repository.GetPinByIdAsync(request.id.ToString());
             if (pin == null) {
                 throw new NotFoundException("Пин не найден");

@@ -10,6 +10,6 @@ namespace Svoi.API.Services.Pins {
         // CRUD
         Task<PinResponse> CreatePinAsync(CreatePinRequest request, string requesterId);
         Task<PinResponse> UpdatePinAsync(UpdatePinRequest request, string requesterId);
-        Task DeletePinAsync(RemovePinRequest request, string requesterId);
+        Task RemovePinAsync(RemovePinRequest request, string requesterId);
     }
 }
