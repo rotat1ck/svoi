@@ -3,7 +3,7 @@ using Svoi.API.DTO.Requests;
 using Svoi.API.DTO.Responses;
 using Svoi.API.Services;
 
-namespace Svoi.API.Controllers.Core.Auth {
+namespace Svoi.API.Controllers.Auth {
     [ApiController]
     [Route("api/v1/auth/[controller]")]
     public class RegisterController : Controller {
