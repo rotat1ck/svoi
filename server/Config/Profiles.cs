@@ -6,7 +6,8 @@ namespace Svoi.API.Config {
             builder.Services.AddAutoMapper(cfg => {
                 cfg.AddProfile<UserProfile>();
                 cfg.AddProfile<GroupProfile>();
-                cfg.AddProfile<RelationsProfile>();
+                cfg.AddProfile<RelationProfile>();
+                cfg.AddProfile<PinProfile>();
             });
 
             return builder;
