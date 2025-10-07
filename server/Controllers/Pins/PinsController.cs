@@ -43,7 +43,7 @@ namespace Svoi.API.Controllers.Pins {
         }
 
         [HttpDelete]
-        public async Task<ActionResult<PinResponse>> RemovePin(RemovePinRequest request) {
+        public async Task<ActionResult> RemovePin(RemovePinRequest request) {
             if (!ModelState.IsValid) return BadRequest(ModelState);
 
             string userId = User.FindFirstValue(ClaimTypes.NameIdentifier)!;
