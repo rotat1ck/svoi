@@ -19,8 +19,14 @@ namespace Svoi.API.Repositories.Pins {
          * SharedPins 
         */
 
+        // ~ 
+        Task<List<Pin>> GetSharedPinsAsync(string requesterId);
+        Task<List<SharedPin>> GetSharingPinsAsync(string requesterId);  
+        Task<SharedPin?> GetSharedPinByIdAsync(string sharedId);
+        Task<User?> ValidateUserIdAsync(string id);
+
         // CRUD
         Task<SharedPin> CreateSharedPinAsync(SharedPin shared);
-        Task<SharedPin> RemoveSharedPinAsync(SharedPin shared);
+        Task RemoveSharedPinAsync(SharedPin shared);
     }
 }

@@ -1,12 +1,12 @@
 ﻿using AutoMapper;
-using Svoi.API.Models;
 using Svoi.API.DTO.Requests.Pins;
 using Svoi.API.DTO.Responses.Pins;
-using Svoi.API.Repositories.Pins;
 using Svoi.API.Exceptions;
+using Svoi.API.Models;
+using Svoi.API.Repositories.Pins;
 
-namespace Svoi.API.Services.Pins {
-    public class PinService : IPinService {
+namespace Svoi.API.Services.Pins.PinService {
+    public partial class PinService : IPinService {
         private readonly IPinRepository repository;
         private readonly IMapper mapper;
 
@@ -34,7 +34,7 @@ namespace Svoi.API.Services.Pins {
 
             Guid userId = Guid.Parse(requesterId);
             if (pin.owner_user_id != userId) {
-                throw new UnauthorizedAccessException();
+                throw new AccessDeniedException("");
             }
 
             mapper.Map(request, pin);
@@ -49,7 +49,7 @@ namespace Svoi.API.Services.Pins {
 
             Guid userId = Guid.Parse(requesterId);
             if (pin.owner_user_id != userId) {
-                throw new UnauthorizedAccessException();
+                throw new AccessDeniedException("");
             }
 
             await repository.RemovePinAsync(pin);

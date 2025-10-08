@@ -2,6 +2,7 @@
 using Svoi.API.Repositories.Groups;
 using Svoi.API.Repositories.Groups.GroupRepository;
 using Svoi.API.Repositories.Pins;
+using Svoi.API.Repositories.Pins.PinRepository;
 
 namespace Svoi.API.Config {
     public static partial class Config {

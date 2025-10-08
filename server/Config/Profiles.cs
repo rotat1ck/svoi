@@ -8,6 +8,7 @@ namespace Svoi.API.Config {
                 cfg.AddProfile<GroupProfile>();
                 cfg.AddProfile<RelationProfile>();
                 cfg.AddProfile<PinProfile>();
+                cfg.AddProfile<SharedPinsProfile>();
             });
 
             return builder;
