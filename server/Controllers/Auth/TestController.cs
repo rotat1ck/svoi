@@ -2,7 +2,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
-namespace Svoi.API.Controllers.Core.Auth {
+namespace Svoi.API.Controllers.Auth {
     [ApiController]
     [Route("api/v1/auth/[controller]")]
     [Authorize]

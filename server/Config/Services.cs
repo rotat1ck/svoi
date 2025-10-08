@@ -2,6 +2,8 @@
 using Svoi.API.Services;
 using Svoi.API.Services.Groups;
 using Svoi.API.Services.Groups.GroupService;
+using Svoi.API.Services.Pins.PinService;
+using Svoi.API.Services.Pins;
 
 namespace Svoi.API.Config {
     public static partial class Config {
@@ -10,6 +12,7 @@ namespace Svoi.API.Config {
 
             builder.Services.AddScoped<IUserService, UserService>();
             builder.Services.AddScoped<IGroupService, GroupService>();
+            builder.Services.AddScoped<IPinService, PinService>();
 
             return builder;
         }

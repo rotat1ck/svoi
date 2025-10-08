@@ -8,6 +8,7 @@ namespace Svoi.API.Data {
         }
         public DbSet<User> Users { get; set; }
         public DbSet<Pin> Pins { get; set; }
+        public DbSet<SharedPin> SharedPins { get; set; }
         public DbSet<Relation> Relations { get; set; }
         public DbSet<Group> Groups { get; set; }
 
@@ -43,6 +44,14 @@ namespace Svoi.API.Data {
                 .HasOne<Group>()
                 .WithMany()
                 .HasForeignKey(r => r.group_id)
+                .OnDelete(DeleteBehavior.Cascade)
+            ;
+
+            modelBuilder.Entity<Pin>()
+                .ToTable("Pins")
+                .HasOne<User>()
+                .WithMany()
+                .HasForeignKey(p => p.owner_user_id)
                 .OnDelete(DeleteBehavior.Cascade)
             ;
         }

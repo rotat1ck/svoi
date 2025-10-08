@@ -21,6 +21,10 @@ namespace Svoi.API.Services.Groups.GroupService {
                 throw new NotFoundException("Пользователь не найден");
             }
 
+            if (request.user_id == requesterId) {
+                throw new InvalidAction("Невозможно пригласить самого себя");
+            }
+
             // проверка на существование группы из запроса + на владение группой
             var creatorGroups = await repository.GetUserGroupsAsync(requesterId);
             var group = creatorGroups.FirstOrDefault(g => g.id == invitedGroup);
@@ -81,11 +85,11 @@ namespace Svoi.API.Services.Groups.GroupService {
                 // подтвердить запрос может только получатель
                 // проверка только на 1, потому как отправитель может установить "Rejected" т.е. отменить запрос
                 if (request.status == 1) {
-                    throw new UnauthorizedAccessException("Отправитель не может подтвердить запрос");
+                    throw new AccessDeniedException("Отправитель не может подтвердить запрос");
                 }
-            // 401 всем остальным
+            // 403 всем остальным
             } else {
-                throw new UnauthorizedAccessException();
+                throw new AccessDeniedException("");
             }
 
             mapper.Map(request, relation);
@@ -103,7 +107,7 @@ namespace Svoi.API.Services.Groups.GroupService {
 
             // только создатель и получатель могут удалить запрос
             if (requesterId != relation.user_id.ToString() && requesterId != relationGroup!.owner_user_id.ToString()) {
-                throw new UnauthorizedAccessException();
+                throw new AccessDeniedException("");
             }
 
             await repository.RemoveRelationAsync(relation);
