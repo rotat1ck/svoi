@@ -5,7 +5,7 @@ namespace Svoi.API.Models {
     public class SharedPin {
         [Key]
         [Column(TypeName = "uniqueidentifier")]
-        public Guid id { get; set; }
+        public Guid id { get; set; } = Guid.NewGuid();
 
 
         [Column(TypeName = "uniqueidentifier")]

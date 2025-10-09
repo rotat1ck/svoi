@@ -22,7 +22,7 @@ namespace Svoi.API.Services.Groups.GroupService {
             }
 
             if (request.user_id == requesterId) {
-                throw new InvalidAction("Невозможно пригласить самого себя");
+                throw new InvalidActionException("Невозможно пригласить самого себя");
             }
 
             // проверка на существование группы из запроса + на владение группой
@@ -44,6 +44,7 @@ namespace Svoi.API.Services.Groups.GroupService {
                     // конвертируем запрос на создание в запрос на обновление
                     UpdateRelationRequest updateRequest = mapper.Map<UpdateRelationRequest>(request);
                     updateRequest.id = existingRelation.id.ToString();
+                    updateRequest.status = (int)InviteStatusesEnum.Send;
                     var updatedResponse = await UpdateRelationAsync(updateRequest, requesterId);
                     return updatedResponse;
                 } else {

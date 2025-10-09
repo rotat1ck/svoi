@@ -39,7 +39,7 @@ namespace Svoi.API.Services.Pins.PinService {
 
             // расшарить пин себе нельзя
             if (request.user_id == requesterId) {
-                throw new InvalidAction("Невозможно поделиться самим с собой");
+                throw new InvalidActionException("Невозможно поделиться самим с собой");
             }
 
             // Добавить проверку на наличие в друзьях после имплементации системы друзей

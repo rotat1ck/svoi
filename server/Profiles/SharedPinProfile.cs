@@ -4,8 +4,8 @@ using Svoi.API.DTO.Responses.Pins;
 using Svoi.API.Models;
 
 namespace Svoi.API.Profiles {
-    public class SharedPinsProfile : Profile {
-        public SharedPinsProfile() {
+    public class SharedPinProfile : Profile {
+        public SharedPinProfile() {
             CreateMap<CreateSharedPinRequest, SharedPin>();
             CreateMap<SharedPin, SharedPinResponse>();
         }

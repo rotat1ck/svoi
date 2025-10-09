@@ -11,17 +11,11 @@ namespace Svoi.API.Data {
         public DbSet<SharedPin> SharedPins { get; set; }
         public DbSet<Relation> Relations { get; set; }
         public DbSet<Group> Groups { get; set; }
+        public DbSet<Friend> Friends { get; set; }
 
 
         protected override void OnModelCreating(ModelBuilder modelBuilder) {
             base.OnModelCreating(modelBuilder);
-
-            modelBuilder.Entity<Pin>()
-                .HasOne<User>()
-                .WithMany()
-                .HasForeignKey(p => p.owner_user_id)
-                .OnDelete(DeleteBehavior.Cascade)
-            ;
 
             modelBuilder.Entity<Group>()
                 .ToTable("Groups")
@@ -53,6 +47,38 @@ namespace Svoi.API.Data {
                 .WithMany()
                 .HasForeignKey(p => p.owner_user_id)
                 .OnDelete(DeleteBehavior.Cascade)
+            ;
+
+            modelBuilder.Entity<SharedPin>()
+                .ToTable("SharedPins")
+                .HasOne<Pin>()
+                .WithMany()
+                .HasForeignKey(p => p.pin_id)
+                .OnDelete(DeleteBehavior.Cascade)
+            ;
+
+            modelBuilder.Entity<SharedPin>()
+                .ToTable("Pins_shared")
+                .HasOne<User>()
+                .WithMany()
+                .HasForeignKey(p => p.user_id)
+                .OnDelete(DeleteBehavior.ClientCascade)
+            ;
+
+            modelBuilder.Entity<Friend>()
+                .ToTable("Friends")
+                .HasOne<User>()
+                .WithMany()
+                .HasForeignKey(f => f.user_id_requester)
+                .OnDelete(DeleteBehavior.Cascade)
+            ;
+
+            modelBuilder.Entity<Friend>()
+                .ToTable("Friends")
+                .HasOne<User>()
+                .WithMany()
+                .HasForeignKey(f => f.user_id_receiver)
+                .OnDelete(DeleteBehavior.ClientCascade)
             ;
         }
     }
