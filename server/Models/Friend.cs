@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using Svoi.API.Enums;
 
 namespace Svoi.API.Models {
     public class Friend {
@@ -17,7 +18,7 @@ namespace Svoi.API.Models {
 
 
         [Column(TypeName = "int")]
-        public int status { get; set; }
+        public int status { get; set; } = (int)InviteStatusesEnum.Send;
 
 
         [Column(TypeName = "datetime")]

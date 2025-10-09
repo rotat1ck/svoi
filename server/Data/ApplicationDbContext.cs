@@ -11,13 +11,14 @@ namespace Svoi.API.Data {
         public DbSet<SharedPin> SharedPins { get; set; }
         public DbSet<Relation> Relations { get; set; }
         public DbSet<Group> Groups { get; set; }
+        public DbSet<Friend> Friends { get; set; }
 
 
         protected override void OnModelCreating(ModelBuilder modelBuilder) {
             base.OnModelCreating(modelBuilder);
 
             modelBuilder.Entity<Group>()
-                .ToTable("groups")
+                .ToTable("Groups")
                 .HasOne<User>()
                 .WithMany()
                 .HasForeignKey(g => g.owner_user_id)
@@ -25,7 +26,7 @@ namespace Svoi.API.Data {
             ;
 
             modelBuilder.Entity<Relation>()
-                .ToTable("relations")
+                .ToTable("Relations")
                 .HasOne<User>()
                 .WithMany()
                 .HasForeignKey(r => r.user_id)
@@ -33,7 +34,7 @@ namespace Svoi.API.Data {
             ;
 
             modelBuilder.Entity<Relation>()
-                .ToTable("relations")
+                .ToTable("Relations")
                 .HasOne<Group>()
                 .WithMany()
                 .HasForeignKey(r => r.group_id)
@@ -41,7 +42,7 @@ namespace Svoi.API.Data {
             ;
 
             modelBuilder.Entity<Pin>()
-                .ToTable("pins")
+                .ToTable("Pins")
                 .HasOne<User>()
                 .WithMany()
                 .HasForeignKey(p => p.owner_user_id)
@@ -49,7 +50,7 @@ namespace Svoi.API.Data {
             ;
 
             modelBuilder.Entity<SharedPin>()
-                .ToTable("pins_shared")
+                .ToTable("SharedPins")
                 .HasOne<Pin>()
                 .WithMany()
                 .HasForeignKey(p => p.pin_id)
@@ -57,7 +58,7 @@ namespace Svoi.API.Data {
             ;
 
             modelBuilder.Entity<SharedPin>()
-                .ToTable("pins_shared")
+                .ToTable("Pins_shared")
                 .HasOne<User>()
                 .WithMany()
                 .HasForeignKey(p => p.user_id)
@@ -65,7 +66,7 @@ namespace Svoi.API.Data {
             ;
 
             modelBuilder.Entity<Friend>()
-                .ToTable("friends")
+                .ToTable("Friends")
                 .HasOne<User>()
                 .WithMany()
                 .HasForeignKey(f => f.user_id_requester)
@@ -73,11 +74,11 @@ namespace Svoi.API.Data {
             ;
 
             modelBuilder.Entity<Friend>()
-                .ToTable("friends")
+                .ToTable("Friends")
                 .HasOne<User>()
                 .WithMany()
                 .HasForeignKey(f => f.user_id_receiver)
-                .OnDelete(DeleteBehavior.Cascade)
+                .OnDelete(DeleteBehavior.ClientCascade)
             ;
         }
     }
