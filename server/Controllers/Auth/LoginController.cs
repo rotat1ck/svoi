@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Svoi.API.DTO.Requests.Auth;
-using Svoi.API.DTO.Responses;
+using Svoi.API.DTO.Responses.Auth;
 using Svoi.API.Exceptions;
 using Svoi.API.Services;
 
@@ -15,7 +15,7 @@ namespace Svoi.API.Controllers.Auth {
         }
 
         [HttpPost]
-        public async Task<ActionResult<UserResponse>> Login(UsernameLoginRequest request) {
+        public async Task<ActionResult<LoginResponse>> Login(UsernameLoginRequest request) {
             if (!ModelState.IsValid) return BadRequest(ModelState);
 
             var userResponse = await service.UsernameLoginAsync(request);

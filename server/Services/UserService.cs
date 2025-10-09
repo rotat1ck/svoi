@@ -2,12 +2,11 @@
 using Crypto = BCrypt.Net.BCrypt;
 
 using Svoi.API.Models;
-using Svoi.API.DTO.Requests;
-using Svoi.API.DTO.Responses;
 using Svoi.API.Repositories;
 using Svoi.API.DTO.Requests.Auth;
 using Svoi.API.Exceptions;
 using Svoi.API.Services.JWT;
+using Svoi.API.DTO.Responses.Auth;
 
 namespace Svoi.API.Services {
     public class UserService : IUserService {
@@ -21,7 +20,7 @@ namespace Svoi.API.Services {
             this.mapper = mapper;
         }
 
-        public async Task<UserResponse> CreateAsync(CreateUserRequest request) {
+        public async Task<LoginResponse> CreateAsync(CreateUserRequest request) {
             var usernameCheck = await repository.GetByUsernameAsync(request.Username);
             if (usernameCheck != null) {
                 throw new InvalidOperationException("User with this username already exists");
@@ -31,12 +30,12 @@ namespace Svoi.API.Services {
             user.password = Crypto.HashPassword(request.Password, workFactor: 12);
 
             var createdUser = await repository.CreateAsync(user);
-            var response = mapper.Map<UserResponse>(createdUser);
+            var response = mapper.Map<LoginResponse>(createdUser);
             response.token = jwt.GenerateToken(createdUser);
             return response;
         }
 
-        public async Task<UserResponse> UsernameLoginAsync(UsernameLoginRequest request) {
+        public async Task<LoginResponse> UsernameLoginAsync(UsernameLoginRequest request) {
             var user = await repository.GetByUsernameAsync(request.Username); // опционально, для безопастности можно удалить
             if (user == null) {
                 throw new NotFoundException("User not found");
@@ -48,7 +47,7 @@ namespace Svoi.API.Services {
 
             //user.updated_at = DateTime.UtcNow; реализовать позже
 
-            var response = mapper.Map<UserResponse>(user);
+            var response = mapper.Map<LoginResponse>(user);
             response.token = jwt.GenerateToken(user);
             return response;
         }

@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using Svoi.API.DTO.Requests;
-using Svoi.API.DTO.Responses;
+using Svoi.API.DTO.Requests.Auth;
+using Svoi.API.DTO.Responses.Auth;
 using Svoi.API.Services;
 
 namespace Svoi.API.Controllers.Auth {
@@ -14,7 +14,7 @@ namespace Svoi.API.Controllers.Auth {
         }
 
         [HttpPost]
-        public async Task<ActionResult<UserResponse>> Register(CreateUserRequest request) {
+        public async Task<ActionResult<LoginResponse>> Register(CreateUserRequest request) {
             if (!ModelState.IsValid) return BadRequest(ModelState);
 
             var userResponse = await _service.CreateAsync(request);

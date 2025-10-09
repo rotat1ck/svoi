@@ -1,10 +1,9 @@
-﻿using Svoi.API.DTO.Requests;
-using Svoi.API.DTO.Requests.Auth;
-using Svoi.API.DTO.Responses;
+﻿using Svoi.API.DTO.Requests.Auth;
+using Svoi.API.DTO.Responses.Auth;
 
 namespace Svoi.API.Services {
     public interface IUserService {
-        Task<UserResponse> CreateAsync(CreateUserRequest request);
-        Task<UserResponse> UsernameLoginAsync(UsernameLoginRequest request);
+        Task<LoginResponse> CreateAsync(CreateUserRequest request);
+        Task<LoginResponse> UsernameLoginAsync(UsernameLoginRequest request);
     }
 }
