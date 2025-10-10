@@ -3,16 +3,19 @@ using Svoi.API.DTO.Requests.Pins;
 using Svoi.API.DTO.Responses.Pins;
 using Svoi.API.Exceptions;
 using Svoi.API.Models;
+using Svoi.API.Repositories.Friends;
 using Svoi.API.Repositories.Pins;
 
 namespace Svoi.API.Services.Pins.PinService {
     public partial class PinService : IPinService {
         private readonly IPinRepository repository;
         private readonly IMapper mapper;
+        private readonly IFriendRepository friendRepository;
 
-        public PinService(IPinRepository repository, IMapper mapper) {
+        public PinService(IPinRepository repository, IMapper mapper, IFriendRepository friendRepository) {
             this.repository = repository;
             this.mapper = mapper;
+            this.friendRepository = friendRepository;
         }
 
         public async Task<List<PinResponse>> GetPinsAsync(string requesterId) {

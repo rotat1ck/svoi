@@ -6,6 +6,7 @@ namespace Svoi.API.Repositories.Friends {
         Task<Friend?> GetFriendByIdAsync(string requestId);
         Task<Friend?> GetFriendByUserIdsAsync(string userId1, string userId2);
         Task<List<Friend>> GetFriendsAsync(string requesterId);
+        Task<List<User>> SearchUsersByUsernameAsync(string username);
         Task<User?> ValidateUserIdAsync(string userId);
 
         // CRUD
