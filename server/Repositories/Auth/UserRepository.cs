@@ -2,7 +2,7 @@
 using Svoi.API.Data;
 using Svoi.API.Models;
 
-namespace Svoi.API.Repositories {
+namespace Svoi.API.Repositories.Auth {
     public class UserRepository : IUserRepository {
         private readonly ApplicationDbContext context;
 

@@ -2,7 +2,7 @@
 
 namespace Svoi.API.DTO.Requests.Pins {
     public class CreateSharedPinRequest {
-        [Required(ErrorMessage = "Поле id обязательно")]
+        [Required(ErrorMessage = "Поле pin_id обязательно")]
         public string pin_id { get; set; }
 
         [Required(ErrorMessage = "Поле user_id обязательно")]

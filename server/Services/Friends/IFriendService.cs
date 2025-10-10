@@ -5,6 +5,7 @@ namespace Svoi.API.Services.Friends {
     public interface IFriendService {
         // ~
         Task<List<FriendResponse>> GetFriendsAsync(string requesterId);
+        Task<List<SearchResponse>> SearchUsersByUsernameAsync(string username, string requesterId);
 
         // CRUD
         Task<FriendResponse> CreateFriendAsync(CreateFriendRequest request, string requesterId);

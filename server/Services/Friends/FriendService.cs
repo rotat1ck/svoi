@@ -21,6 +21,16 @@ namespace Svoi.API.Services.Friends {
             return mapper.Map<List<FriendResponse>>(friendList);
         }
 
+        public async Task<List<SearchResponse>> SearchUsersByUsernameAsync(string username, string requesterId) {
+            var findedUsers = await repository.SearchUsersByUsernameAsync(username);
+            var searchingUser = findedUsers.FirstOrDefault(u => u.id == Guid.Parse(requesterId));
+            if (searchingUser != null) {
+                findedUsers.Remove(searchingUser);
+            }
+
+            return mapper.Map<List<SearchResponse>>(findedUsers);
+        }
+
         public async Task<FriendResponse> CreateFriendAsync(CreateFriendRequest request, string requesterId) {
             var invitedUser = await repository.ValidateUserIdAsync(request.user_id_receiver);
             if (invitedUser == null) {

@@ -1,10 +1,10 @@
 ﻿using Svoi.API.Services.JWT;
-using Svoi.API.Services;
 using Svoi.API.Services.Groups;
 using Svoi.API.Services.Groups.GroupService;
 using Svoi.API.Services.Pins.PinService;
 using Svoi.API.Services.Pins;
 using Svoi.API.Services.Friends;
+using Svoi.API.Services.Auth;
 
 namespace Svoi.API.Config {
     public static partial class Config {

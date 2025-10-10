@@ -1,4 +1,4 @@
-﻿using Svoi.API.Repositories;
+﻿using Svoi.API.Repositories.Auth;
 using Svoi.API.Repositories.Friends;
 using Svoi.API.Repositories.Groups;
 using Svoi.API.Repositories.Groups.GroupRepository;

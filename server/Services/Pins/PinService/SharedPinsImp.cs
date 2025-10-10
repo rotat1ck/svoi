@@ -22,6 +22,11 @@ namespace Svoi.API.Services.Pins.PinService {
                 throw new NotFoundException("Пользователь не найден");
             }
 
+            // расшарить пин можно только друзьям
+            if (await friendRepository.GetFriendByUserIdsAsync(request.user_id, requesterId) == null) {
+                throw new InvalidActionException("Поделиться можно только с друзьями");
+            }
+
             // только владелец пина может расшарить
             if (pin.owner_user_id != userId) {
                 throw new AccessDeniedException("");
@@ -41,8 +46,6 @@ namespace Svoi.API.Services.Pins.PinService {
             if (request.user_id == requesterId) {
                 throw new InvalidActionException("Невозможно поделиться самим с собой");
             }
-
-            // Добавить проверку на наличие в друзьях после имплементации системы друзей
 
             var shared = mapper.Map<SharedPin>(request);
             shared = await repository.CreateSharedPinAsync(shared);

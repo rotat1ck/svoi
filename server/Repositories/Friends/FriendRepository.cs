@@ -26,6 +26,14 @@ namespace Svoi.API.Repositories.Friends {
             return friend;
         }
 
+        public async Task<List<User>> SearchUsersByUsernameAsync(string username) {
+            var users = await context.Users
+                .Where(u => u.username.Contains(username))
+                .ToListAsync();
+
+            return users;
+        }
+
         public async Task<User?> ValidateUserIdAsync(string userId) {
             Guid id = Guid.Parse(userId);
             return await context.Users.FirstOrDefaultAsync(u => u.id == id);

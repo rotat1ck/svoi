@@ -1,6 +1,6 @@
 ﻿using Svoi.API.Models;
 
-namespace Svoi.API.Repositories {
+namespace Svoi.API.Repositories.Auth {
     public interface IUserRepository {
         // Check methods
         Task<User?> GetByIdAsync(string id);

@@ -2,13 +2,13 @@
 using Crypto = BCrypt.Net.BCrypt;
 
 using Svoi.API.Models;
-using Svoi.API.Repositories;
 using Svoi.API.DTO.Requests.Auth;
 using Svoi.API.Exceptions;
 using Svoi.API.Services.JWT;
 using Svoi.API.DTO.Responses.Auth;
+using Svoi.API.Repositories.Auth;
 
-namespace Svoi.API.Services {
+namespace Svoi.API.Services.Auth {
     public class UserService : IUserService {
         private readonly IUserRepository repository;
         private readonly IJWTService jwt;
