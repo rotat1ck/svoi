@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Svoi.API.DTO.Requests.Auth;
 using Svoi.API.DTO.Responses.Auth;
-using Svoi.API.Services;
+using Svoi.API.Services.Auth;
 
 namespace Svoi.API.Controllers.Auth {
     [ApiController]
