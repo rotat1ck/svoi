@@ -80,6 +80,15 @@ namespace Svoi.API.Data {
                 .HasForeignKey(f => f.user_id_receiver)
                 .OnDelete(DeleteBehavior.ClientCascade)
             ;
+
+            modelBuilder.Entity<GeoPos>()
+                .HasNoKey()
+                .ToTable("Geo_position")
+                .HasOne<User>()
+                .WithOne()
+                .HasForeignKey<GeoPos>(p => p.user_id)
+                .OnDelete(DeleteBehavior.Cascade)
+            ;
         }
     }
 }
