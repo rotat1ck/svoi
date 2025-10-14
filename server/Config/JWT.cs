@@ -3,6 +3,7 @@ using DotNetEnv;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using Svoi.API.Enums;
+using Svoi.API.Services.JWT;
 
 namespace Svoi.API.Config {
     public static partial class Config {
@@ -28,6 +29,7 @@ namespace Svoi.API.Config {
             builder.Configuration["JWT:Key"] = jwtKey;
             builder.Configuration["JWT:LifetimeMinutes"] = jwtLifetimeMinutes.ToString();
 
+            builder.Services.AddSingleton<IJWTService, JWTService>();
             builder.AppConfigurePolicies();
 
             return builder;

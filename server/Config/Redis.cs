@@ -1,4 +1,5 @@
 ﻿using DotNetEnv;
+using Svoi.API.Data;
 
 namespace Svoi.API.Config {
     public static partial class Config {
@@ -22,6 +23,7 @@ namespace Svoi.API.Config {
                 options.Configuration = connectionString;
                 options.InstanceName = "SvoiCache:";
             });
+            builder.Services.AddSingleton<ApplicationCacheContext>();
             
             return builder;
         }
