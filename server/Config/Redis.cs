@@ -1,4 +1,5 @@
 ﻿using DotNetEnv;
+using StackExchange.Redis;
 using Svoi.API.Data;
 
 namespace Svoi.API.Config {
@@ -19,11 +20,17 @@ namespace Svoi.API.Config {
                 connectionString = builder.Configuration["RedisConnection"];
             }
 
+            // redis wrapper
             builder.Services.AddStackExchangeRedisCache(options => {
                 options.Configuration = connectionString;
                 options.InstanceName = "SvoiCache:";
             });
             builder.Services.AddSingleton<ApplicationCacheContext>();
+
+            // base redis
+            builder.Services.AddSingleton<IConnectionMultiplexer>(p => 
+                ConnectionMultiplexer.Connect(connectionString!)
+            );
             
             return builder;
         }

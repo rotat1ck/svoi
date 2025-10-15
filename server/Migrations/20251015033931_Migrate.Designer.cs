@@ -12,7 +12,7 @@ using Svoi.API.Data;
 namespace Svoi.API.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20251013103723_Migrate")]
+    [Migration("20251015033931_Migrate")]
     partial class Migrate
     {
         /// <inheritdoc />
@@ -57,6 +57,10 @@ namespace Svoi.API.Migrations
 
             modelBuilder.Entity("Svoi.API.Models.GeoPos", b =>
                 {
+                    b.Property<Guid>("id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<decimal>("lat")
                         .HasColumnType("decimal(9, 6)");
 
@@ -71,6 +75,8 @@ namespace Svoi.API.Migrations
 
                     b.Property<DateTime>("сreated_at")
                         .HasColumnType("datetime");
+
+                    b.HasKey("id");
 
                     b.HasIndex("user_id")
                         .IsUnique();

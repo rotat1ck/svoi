@@ -12,7 +12,8 @@ namespace Svoi.API.Data {
         public DbSet<Relation> Relations { get; set; }
         public DbSet<Group> Groups { get; set; }
         public DbSet<Friend> Friends { get; set; }
-
+        public DbSet<GeoPos> GeoPositions { get; set; }
+ 
 
         protected override void OnModelCreating(ModelBuilder modelBuilder) {
             base.OnModelCreating(modelBuilder);
@@ -82,7 +83,6 @@ namespace Svoi.API.Data {
             ;
 
             modelBuilder.Entity<GeoPos>()
-                .HasNoKey()
                 .ToTable("Geo_position")
                 .HasOne<User>()
                 .WithOne()

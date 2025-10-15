@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Server.Kestrel.Core;
 using Svoi.API.Config;
 
 namespace Svoi.API {
@@ -6,8 +7,13 @@ namespace Svoi.API {
             var builder = WebApplication.CreateBuilder(args);
             builder.Services.AddControllers();
 
-            // Добавление ms sql сервера (.env)
+            builder.Services.Configure<KestrelServerOptions>(options => {
+                options.AllowSynchronousIO = true;
+            });
+
             builder.AppConfigureSQLServer();
+
+            builder.AppConfigureRedis();
 
             // Настройка jwt (.env)
             builder.AppConfigureJWT();

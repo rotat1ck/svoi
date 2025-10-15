@@ -5,6 +5,7 @@ using Svoi.API.Services.Pins.PinService;
 using Svoi.API.Services.Pins;
 using Svoi.API.Services.Friends;
 using Svoi.API.Services.Auth;
+using Svoi.API.Services.Friends.SSE;
 
 namespace Svoi.API.Config {
     public static partial class Config {
@@ -13,6 +14,7 @@ namespace Svoi.API.Config {
             builder.Services.AddScoped<IGroupService, GroupService>();
             builder.Services.AddScoped<IPinService, PinService>();
             builder.Services.AddScoped<IFriendService, FriendService>();
+            builder.Services.AddScoped<IFriendSseService, FriendSseService>();
 
             return builder;
         }

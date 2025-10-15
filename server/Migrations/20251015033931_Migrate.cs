@@ -61,6 +61,7 @@ namespace Svoi.API.Migrations
                 name: "Geo_position",
                 columns: table => new
                 {
+                    id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     user_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     lat = table.Column<decimal>(type: "decimal(9,6)", nullable: false),
                     lon = table.Column<decimal>(type: "decimal(9,6)", nullable: false),
@@ -69,6 +70,7 @@ namespace Svoi.API.Migrations
                 },
                 constraints: table =>
                 {
+                    table.PrimaryKey("PK_Geo_position", x => x.id);
                     table.ForeignKey(
                         name: "FK_Geo_position_Users_user_id",
                         column: x => x.user_id,
