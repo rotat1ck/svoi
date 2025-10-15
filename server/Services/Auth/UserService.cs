@@ -23,7 +23,7 @@ namespace Svoi.API.Services.Auth {
         public async Task<LoginResponse> CreateAsync(CreateUserRequest request) {
             var usernameCheck = await repository.GetByUsernameAsync(request.Username);
             if (usernameCheck != null) {
-                throw new InvalidOperationException("User with this username already exists");
+                throw new InvalidActionException("User with this username already exists");
             }
 
             var user = mapper.Map<User>(request);

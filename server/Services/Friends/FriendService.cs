@@ -5,20 +5,45 @@ using Svoi.API.DTO.Responses.Friends;
 using Svoi.API.Repositories.Friends;
 using Svoi.API.Enums;
 using Svoi.API.Models;
+using Svoi.API.DTO.Requests.Friends;
+using Svoi.API.Services.Friends.SSE;
 
 namespace Svoi.API.Services.Friends {
     public class FriendService : IFriendService {
         private readonly IFriendRepository repository;
         private readonly IMapper mapper;
+        private readonly IFriendSseService sse;
 
-        public FriendService(IFriendRepository repository, IMapper mapper) {
+        public FriendService(IFriendRepository repository, IMapper mapper, IFriendSseService sse) {
             this.repository = repository;
             this.mapper = mapper;
+            this.sse = sse;
         }
 
         public async Task<List<FriendResponse>> GetFriendsAsync(string requesterId) {
             var friendList = await repository.GetFriendsAsync(requesterId); 
             return mapper.Map<List<FriendResponse>>(friendList);
+        }
+
+        public async Task<List<GeoPosResponse>> GetFriendsGeoPosAsync(string requesterId) {
+            var friendsGeoPos = await repository.GetFriendsGeoPosAsync(requesterId);
+            return mapper.Map<List<GeoPosResponse>>(friendsGeoPos);
+        }
+
+        public async Task<GeoPosResponse> UpdateGeoPosAsync(GeoPosRequest request, string requesterId) {
+            var geoPos = await repository.GetGeoPosByUserIdAsync(requesterId);
+            if (geoPos == null) {
+                geoPos = mapper.Map<GeoPos>(request);
+                geoPos.user_id = Guid.Parse(requesterId);
+                geoPos = await repository.CreateGeoPosAsync(geoPos);
+            } else {
+                mapper.Map(request, geoPos);
+                geoPos = await repository.UpdateGeoPosAsync(geoPos);
+            }
+
+            var response = mapper.Map<GeoPosResponse>(geoPos);
+            await sse.PublishAsync(response);
+            return response;
         }
 
         public async Task<List<SearchResponse>> SearchUsersByUsernameAsync(string username, string requesterId) {

@@ -10,6 +10,7 @@ namespace Svoi.API.Config {
                 cfg.AddProfile<PinProfile>();
                 cfg.AddProfile<SharedPinProfile>();
                 cfg.AddProfile<FriendProfile>();
+                cfg.AddProfile<GeoPosProfile>();
             });
 
             return builder;

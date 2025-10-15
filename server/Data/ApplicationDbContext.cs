@@ -12,7 +12,8 @@ namespace Svoi.API.Data {
         public DbSet<Relation> Relations { get; set; }
         public DbSet<Group> Groups { get; set; }
         public DbSet<Friend> Friends { get; set; }
-
+        public DbSet<GeoPos> GeoPositions { get; set; }
+ 
 
         protected override void OnModelCreating(ModelBuilder modelBuilder) {
             base.OnModelCreating(modelBuilder);
@@ -79,6 +80,14 @@ namespace Svoi.API.Data {
                 .WithMany()
                 .HasForeignKey(f => f.user_id_receiver)
                 .OnDelete(DeleteBehavior.ClientCascade)
+            ;
+
+            modelBuilder.Entity<GeoPos>()
+                .ToTable("Geo_position")
+                .HasOne<User>()
+                .WithOne()
+                .HasForeignKey<GeoPos>(p => p.user_id)
+                .OnDelete(DeleteBehavior.Cascade)
             ;
         }
     }
