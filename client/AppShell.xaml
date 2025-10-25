@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <Shell
-    x:Class="rodnie.AppShell"
+    x:Class="svoi.AppShell"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:local="clr-namespace:rodnie"
-    Title="rodnie">
+    xmlns:local="clr-namespace:svoi"
+    Title="svoi">
 
     <ShellContent
         Title="Home"

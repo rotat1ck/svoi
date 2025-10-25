@@ -1,7 +1,7 @@
 ﻿using Microsoft.Extensions.Logging;
-using rodnie.Platforms.Android.Handlers;
+using svoi.Platforms.Android.Handlers;
 
-namespace rodnie
+namespace svoi
 {
     public static class MauiProgram
     {

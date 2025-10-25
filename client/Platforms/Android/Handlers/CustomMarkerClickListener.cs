@@ -1,7 +1,7 @@
 ﻿using Android.Gms.Maps.Model;
 using Android.Gms.Maps;
 
-namespace rodnie.Platforms.Android.Handlers;
+namespace svoi.Platforms.Android.Handlers;
 
 internal class CustomMarkerClickListener(CustomMapHandler mapHandler) : Java.Lang.Object, GoogleMap.IOnMarkerClickListener {
     public bool OnMarkerClick(Marker marker) {
