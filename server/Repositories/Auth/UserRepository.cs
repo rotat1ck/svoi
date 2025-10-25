@@ -19,8 +19,19 @@ namespace Svoi.API.Repositories.Auth {
             return await context.Users.FirstOrDefaultAsync(u => u.username.ToLower() == username.ToLower());
         }
 
-        public async Task<User> CreateAsync(User user) {
+        public async Task<User?> GetByPhoneAsync(string phone) {
+            return await context.Users.FirstOrDefaultAsync(u => u.phone == phone);
+        }
+
+        public async Task<User> CreateUserAsync(User user) {
             context.Users.Add(user);
+            await context.SaveChangesAsync();
+            return user;
+        }
+
+        public async Task<User> UpdateUserAsync(User user) {
+            user.updated_at = DateTime.UtcNow;
+            context.Users.Update(user);
             await context.SaveChangesAsync();
             return user;
         }

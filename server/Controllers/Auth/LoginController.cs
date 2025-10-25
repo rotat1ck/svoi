@@ -14,8 +14,16 @@ namespace Svoi.API.Controllers.Auth {
             this.service = service;
         }
 
-        [HttpPost]
-        public async Task<ActionResult<LoginResponse>> Login(UsernameLoginRequest request) {
+        [HttpPost("phone")]
+        public async Task<ActionResult<LoginResponse>> PhoneLogin(PhoneLoginRequest request) {
+            if (!ModelState.IsValid) return BadRequest(ModelState);
+
+            var userResponse = await service.PhoneLoginAsync(request);
+            return Ok(userResponse);
+        }
+
+        [HttpPost("username")]
+        public async Task<ActionResult<LoginResponse>> UsernameLogin(UsernameLoginRequest request) {
             if (!ModelState.IsValid) return BadRequest(ModelState);
 
             var userResponse = await service.UsernameLoginAsync(request);
