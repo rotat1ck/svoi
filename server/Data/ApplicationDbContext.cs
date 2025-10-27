@@ -13,10 +13,17 @@ namespace Svoi.API.Data {
         public DbSet<Group> Groups { get; set; }
         public DbSet<Friend> Friends { get; set; }
         public DbSet<GeoPos> GeoPositions { get; set; }
+        public DbSet<PhoneVerification> PhoneVerifications { get; set; }
  
 
         protected override void OnModelCreating(ModelBuilder modelBuilder) {
             base.OnModelCreating(modelBuilder);
+
+            modelBuilder.Entity<User>()
+                .ToTable("Users")
+                .HasIndex(u => u.phone)
+                .IsUnique()
+            ;
 
             modelBuilder.Entity<Group>()
                 .ToTable("Groups")
@@ -51,7 +58,7 @@ namespace Svoi.API.Data {
             ;
 
             modelBuilder.Entity<SharedPin>()
-                .ToTable("SharedPins")
+                .ToTable("Pins_shared")
                 .HasOne<Pin>()
                 .WithMany()
                 .HasForeignKey(p => p.pin_id)
@@ -88,6 +95,10 @@ namespace Svoi.API.Data {
                 .WithOne()
                 .HasForeignKey<GeoPos>(p => p.user_id)
                 .OnDelete(DeleteBehavior.Cascade)
+            ;
+
+            modelBuilder.Entity<PhoneVerification>()
+                .ToTable("Phone_verifications")
             ;
         }
     }

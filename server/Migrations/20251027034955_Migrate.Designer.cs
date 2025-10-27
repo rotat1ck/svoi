@@ -12,7 +12,7 @@ using Svoi.API.Data;
 namespace Svoi.API.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20251015033931_Migrate")]
+    [Migration("20251027034955_Migrate")]
     partial class Migrate
     {
         /// <inheritdoc />
@@ -108,6 +108,34 @@ namespace Svoi.API.Migrations
                     b.HasIndex("owner_user_id");
 
                     b.ToTable("Groups", (string)null);
+                });
+
+            modelBuilder.Entity("Svoi.API.Models.PhoneVerification", b =>
+                {
+                    b.Property<Guid>("id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("check_id")
+                        .IsRequired()
+                        .HasColumnType("varchar(20)");
+
+                    b.Property<string>("phone")
+                        .IsRequired()
+                        .HasColumnType("varchar(11)");
+
+                    b.Property<int>("status")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("updated_at")
+                        .HasColumnType("datetime");
+
+                    b.Property<DateTime>("сreated_at")
+                        .HasColumnType("datetime");
+
+                    b.HasKey("id");
+
+                    b.ToTable("Phone_verifications", (string)null);
                 });
 
             modelBuilder.Entity("Svoi.API.Models.Pin", b =>
@@ -208,16 +236,13 @@ namespace Svoi.API.Migrations
                     b.Property<bool>("is_restricted")
                         .HasColumnType("bit");
 
-                    b.Property<bool>("is_verified")
-                        .HasColumnType("bit");
-
                     b.Property<string>("password")
                         .IsRequired()
                         .HasColumnType("nvarchar(255)");
 
                     b.Property<string>("phone")
                         .IsRequired()
-                        .HasColumnType("nvarchar(13)");
+                        .HasColumnType("nvarchar(11)");
 
                     b.Property<int>("role")
                         .HasColumnType("int");
@@ -234,7 +259,10 @@ namespace Svoi.API.Migrations
 
                     b.HasKey("id");
 
-                    b.ToTable("Users");
+                    b.HasIndex("phone")
+                        .IsUnique();
+
+                    b.ToTable("Users", (string)null);
                 });
 
             modelBuilder.Entity("Svoi.API.Models.Friend", b =>

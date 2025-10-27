@@ -11,6 +11,8 @@ namespace Svoi.API {
                 options.AllowSynchronousIO = true;
             });
 
+            builder.AppInjectSecrets();
+
             builder.AppConfigureSQLServer();
 
             builder.AppConfigureRedis();
