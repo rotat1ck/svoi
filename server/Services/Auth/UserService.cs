@@ -26,6 +26,11 @@ namespace Svoi.API.Services.Auth {
                 throw new InvalidActionException("Выбранное имя пользователя уже занято");
             }
 
+            var verificationCheck = await repository.GetPhoneVerificationAsync(request.phone);
+            if (verificationCheck == null) {
+                throw new InvalidActionException("Номер телефона не верифицирован");
+            }
+
             var user = mapper.Map<User>(request);
             user.password = Crypto.HashPassword(request.password, workFactor: 12);
 

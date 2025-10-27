@@ -6,6 +6,7 @@ namespace Svoi.API.Repositories.Auth {
         Task<User?> GetByIdAsync(string id);
         Task<User?> GetByPhoneAsync(string phone);
         Task<User?> GetByUsernameAsync(string username);
+        Task<PhoneVerification?> GetPhoneVerificationAsync(string phone);
 
         // Data methods
         Task<User> CreateUserAsync(User user);

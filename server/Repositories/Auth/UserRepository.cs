@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Svoi.API.Data;
+using Svoi.API.Enums;
 using Svoi.API.Models;
 
 namespace Svoi.API.Repositories.Auth {
@@ -21,6 +22,13 @@ namespace Svoi.API.Repositories.Auth {
 
         public async Task<User?> GetByPhoneAsync(string phone) {
             return await context.Users.FirstOrDefaultAsync(u => u.phone == phone);
+        }
+
+        public async Task<PhoneVerification?> GetPhoneVerificationAsync(string phone) {
+            return await context.PhoneVerifications.FirstOrDefaultAsync(v =>
+                v.phone == phone &&
+                v.status == (int)VerificationEnum.Success
+            );
         }
 
         public async Task<User> CreateUserAsync(User user) {
