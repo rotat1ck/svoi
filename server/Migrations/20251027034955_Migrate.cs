@@ -12,14 +12,29 @@ namespace Svoi.API.Migrations
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.CreateTable(
+                name: "Phone_verifications",
+                columns: table => new
+                {
+                    id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    check_id = table.Column<string>(type: "varchar(20)", nullable: false),
+                    phone = table.Column<string>(type: "varchar(11)", nullable: false),
+                    status = table.Column<int>(type: "int", nullable: false),
+                    сreated_at = table.Column<DateTime>(type: "datetime", nullable: false),
+                    updated_at = table.Column<DateTime>(type: "datetime", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Phone_verifications", x => x.id);
+                });
+
+            migrationBuilder.CreateTable(
                 name: "Users",
                 columns: table => new
                 {
                     id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     username = table.Column<string>(type: "nvarchar(16)", nullable: false),
+                    phone = table.Column<string>(type: "nvarchar(11)", nullable: false),
                     password = table.Column<string>(type: "nvarchar(255)", nullable: false),
-                    phone = table.Column<string>(type: "nvarchar(13)", nullable: false),
-                    is_verified = table.Column<bool>(type: "bit", nullable: false),
                     is_restricted = table.Column<bool>(type: "bit", nullable: false),
                     role = table.Column<int>(type: "int", nullable: false),
                     сreated_at = table.Column<DateTime>(type: "datetime", nullable: false),
@@ -221,6 +236,12 @@ namespace Svoi.API.Migrations
                 name: "IX_Relations_user_id",
                 table: "Relations",
                 column: "user_id");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Users_phone",
+                table: "Users",
+                column: "phone",
+                unique: true);
         }
 
         /// <inheritdoc />
@@ -231,6 +252,9 @@ namespace Svoi.API.Migrations
 
             migrationBuilder.DropTable(
                 name: "Geo_position");
+
+            migrationBuilder.DropTable(
+                name: "Phone_verifications");
 
             migrationBuilder.DropTable(
                 name: "Pins_shared");

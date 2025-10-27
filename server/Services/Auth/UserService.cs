@@ -21,32 +21,52 @@ namespace Svoi.API.Services.Auth {
         }
 
         public async Task<LoginResponse> CreateAsync(CreateUserRequest request) {
-            var usernameCheck = await repository.GetByUsernameAsync(request.Username);
+            var usernameCheck = await repository.GetByUsernameAsync(request.username);
             if (usernameCheck != null) {
-                throw new InvalidActionException("User with this username already exists");
+                throw new InvalidActionException("Выбранное имя пользователя уже занято");
+            }
+
+            var verificationCheck = await repository.GetPhoneVerificationAsync(request.phone);
+            if (verificationCheck == null) {
+                throw new InvalidActionException("Номер телефона не верифицирован");
             }
 
             var user = mapper.Map<User>(request);
-            user.password = Crypto.HashPassword(request.Password, workFactor: 12);
+            user.password = Crypto.HashPassword(request.password, workFactor: 12);
 
-            var createdUser = await repository.CreateAsync(user);
+            var createdUser = await repository.CreateUserAsync(user);
             var response = mapper.Map<LoginResponse>(createdUser);
             response.token = jwt.GenerateToken(createdUser);
             return response;
         }
 
         public async Task<LoginResponse> UsernameLoginAsync(UsernameLoginRequest request) {
-            var user = await repository.GetByUsernameAsync(request.Username); // опционально, для безопастности можно удалить
+            var user = await repository.GetByUsernameAsync(request.username);
             if (user == null) {
-                throw new NotFoundException("User not found");
+                throw new NotFoundException("Неверное имя пользователя или пароль");
             }
 
-            if (!Crypto.Verify(request.Password, user.password)) {
-                throw new UnauthorizedAccessException("Invalid username or password");
+            if (!Crypto.Verify(request.password, user.password)) {
+                throw new UnauthorizedAccessException("Неверное имя пользователя или пароль");
             }
 
-            //user.updated_at = DateTime.UtcNow; реализовать позже
+            user = await repository.UpdateUserAsync(user);
+            var response = mapper.Map<LoginResponse>(user);
+            response.token = jwt.GenerateToken(user);
+            return response;
+        }
 
+        public async Task<LoginResponse> PhoneLoginAsync(PhoneLoginRequest request) {
+            var user = await repository.GetByPhoneAsync(request.phone);
+            if (user == null) {
+                throw new NotFoundException("Неверный номер телефона или пароль");
+            }
+
+            if (!Crypto.Verify(request.password, user.password)) {
+                throw new UnauthorizedAccessException("Неверный номер телефона или пароль");
+            }
+
+            user = await repository.UpdateUserAsync(user);
             var response = mapper.Map<LoginResponse>(user);
             response.token = jwt.GenerateToken(user);
             return response;
