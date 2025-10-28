@@ -1,4 +1,4 @@
-﻿namespace rodnie
+﻿namespace svoi
 {
     public partial class App : Application
     {

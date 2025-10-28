@@ -1,7 +1,7 @@
 ﻿using Microsoft.Maui.Controls.Maps;
 using Microsoft.Maui.Graphics;
 
-namespace rodnie.DCE;
+namespace svoi.DCE;
 
 internal class TestPin : Pin {
     public static readonly BindableProperty ImageSourceProperty =

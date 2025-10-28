@@ -1,6 +1,6 @@
 ﻿using Foundation;
 
-namespace rodnie
+namespace svoi
 {
     [Register("AppDelegate")]
     public class AppDelegate : MauiUIApplicationDelegate

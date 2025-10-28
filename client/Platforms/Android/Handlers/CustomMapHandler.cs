@@ -1,4 +1,4 @@
-﻿using rodnie.DCE;
+﻿using svoi.DCE;
 using Android.Gms.Maps;
 using Android.Gms.Maps.Model;
 using Microsoft.Maui.Maps;
@@ -11,7 +11,7 @@ using IMap = Microsoft.Maui.Maps.IMap;
 using Android.Hardware.Lights;
 using static Android.Icu.Text.ListFormatter;
 
-namespace rodnie.Platforms.Android.Handlers;
+namespace svoi.Platforms.Android.Handlers;
 
 public class CustomMapHandler : MapHandler {
     public static readonly IPropertyMapper<IMap, IMapHandler> CustomMapper =

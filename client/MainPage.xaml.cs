@@ -1,8 +1,8 @@
 ﻿using Microsoft.Maui.Controls.Maps;
 using Microsoft.Maui.Maps;
-using rodnie.DCE;
+using svoi.DCE;
 
-namespace rodnie;
+namespace svoi;
     
 public partial class MainPage : ContentPage {
     public MainPage() {
